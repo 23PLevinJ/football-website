@@ -34,8 +34,7 @@
             <div class="flex items-center gap-3">
                 <div class="flex items-center gap-2 bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-700">
                     <i class="fa-regular fa-calendar-days text-emerald-400"></i>
-                    <select id="seasonSelect" onchange="switchSeason(this.value)" class="bg-transparent text-sm text-slate-200 focus:outline-none cursor-pointer">
-                    </select>
+                    <select id="seasonSelect" onchange="switchSeason(this.value)" class="bg-transparent text-sm text-slate-200 focus:outline-none cursor-pointer"></select>
                 </div>
                 <button onclick="openSeasonManager()" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-xs font-semibold rounded-lg border border-slate-600 transition flex items-center gap-1.5">
                     <i class="fa-solid fa-sliders text-emerald-400"></i> Manage Seasons
@@ -53,7 +52,7 @@
         <!-- Navigation Tabs -->
         <nav class="max-w-7xl mx-auto px-4 flex gap-2 border-t border-slate-700/50 pt-2">
             <button onclick="switchTab('competitions')" id="tab-competitions" class="tab-btn px-4 py-2 text-sm font-medium rounded-t-lg transition border-b-2 border-emerald-400 text-emerald-400 bg-slate-800">
-                <i class="fa-solid fa-trophy mr-1.5"></i> Competitions & Tournaments
+                <i class="fa-solid fa-trophy mr-1.5"></i> Competitions & Standings
             </button>
             <button onclick="switchTab('teams')" id="tab-teams" class="tab-btn px-4 py-2 text-sm font-medium rounded-t-lg transition text-slate-400 hover:text-slate-200">
                 <i class="fa-solid fa-shirt mr-1.5"></i> Teams & Tactical Pitch
@@ -73,7 +72,7 @@
         <!-- SECTION: Competitions -->
         <section id="sec-competitions" class="tab-content block space-y-6">
             <div class="flex justify-between items-center">
-                <h2 class="text-xl font-bold text-slate-100"><i class="fa-solid fa-trophy text-amber-400 mr-2"></i> Competitions & Tournaments</h2>
+                <h2 class="text-xl font-bold text-slate-100"><i class="fa-solid fa-trophy text-amber-400 mr-2"></i> Competitions & Standings</h2>
                 <button onclick="openCompetitionModal()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 font-semibold text-sm rounded-lg shadow transition flex items-center gap-2">
                     <i class="fa-solid fa-plus"></i> Add Competition
                 </button>
@@ -94,8 +93,7 @@
             <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 flex flex-wrap items-center justify-between gap-4">
                 <div class="flex items-center gap-3">
                     <label class="text-sm font-semibold text-slate-300">Active Pitch Team:</label>
-                    <select id="tacticsTeamSelect" onchange="loadTeamPitch(this.value)" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-slate-200 focus:outline-none">
-                    </select>
+                    <select id="tacticsTeamSelect" onchange="loadTeamPitch(this.value)" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-slate-200 focus:outline-none"></select>
                 </div>
                 <div class="flex items-center gap-3">
                     <label class="text-sm font-semibold text-slate-300">Formation Preset:</label>
@@ -124,7 +122,6 @@
                         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 pitch-circle"></div>
                         <div class="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-24 border-b-2 border-x-2 border-white/40"></div>
                         <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-48 h-24 border-t-2 border-x-2 border-white/40"></div>
-                        
                         <div id="pitchNodesContainer" class="absolute inset-0"></div>
                     </div>
                 </div>
@@ -144,7 +141,7 @@
             <!-- Team Cards Directory -->
             <div class="mt-8">
                 <h3 class="text-lg font-bold text-slate-200 mb-4"><i class="fa-solid fa-shield-halved text-emerald-400 mr-2"></i> Teams Directory</h3>
-                <div id="teamsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+                <div id="teamsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
             </div>
         </section>
 
@@ -168,15 +165,14 @@
         <section id="sec-matches" class="tab-content hidden space-y-6">
             <div class="flex justify-between items-center">
                 <h2 class="text-xl font-bold text-slate-100"><i class="fa-solid fa-stopwatch text-purple-400 mr-2"></i> Match Logs</h2>
-                <button onclick="openMatchModal()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 font-semibold text-sm rounded-lg shadow transition flex items-center gap-2">
-                    <i class="fa-solid fa-plus"></i> Record Match
-                </button>
             </div>
-            <div id="matchesList" class="space-y-4"></div>
+            <div id="matchesList" class="space-y-4">
+                <div class="text-center py-8 text-slate-500">Match logs will appear here.</div>
+            </div>
         </section>
     </main>
 
-    <!-- MODAL: Manage Seasons (with explicit Delete Button) -->
+    <!-- MODAL: Manage Seasons (with Delete Button) -->
     <div id="seasonModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
         <div class="bg-slate-800 rounded-2xl border border-slate-700 w-full max-w-lg p-6 space-y-4 shadow-2xl">
             <div class="flex justify-between items-center border-b border-slate-700 pb-3">
@@ -187,7 +183,7 @@
             <div id="seasonsListContainer" class="space-y-3 max-h-60 overflow-y-auto pr-1"></div>
 
             <div class="flex gap-2 pt-2 border-t border-slate-700">
-                <input type="text" id="newSeasonName" placeholder="New Season (e.g. 2026/27)" class="flex-grow bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200">
+                <input type="text" id="newSeasonName" placeholder="New Season (e.g. 2027/28)" class="flex-grow bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200">
                 <button onclick="addSeason()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 font-bold text-sm rounded-lg transition">Add Season</button>
             </div>
         </div>
@@ -204,36 +200,36 @@
                 <input type="hidden" id="compEditId">
                 <div>
                     <label class="block text-xs font-semibold text-slate-400 mb-1">Competition Name</label>
-                    <input type="text" id="compName" required placeholder="UEFA Champions League" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200">
+                    <input type="text" id="compName" required placeholder="FA Cup / Champions League" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-400 mb-1">Format</label>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">Competition Format</label>
                     <select id="compFormat" onchange="toggleKnockoutOptions()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200">
                         <option value="league">League Only</option>
+                        <option value="knockout">Pure Knockout (Bracket Only)</option>
                         <option value="hybrid">League + Knockout (UCL / World Cup)</option>
-                        <option value="knockout">Knockout Cup Only</option>
                     </select>
                 </div>
                 <div id="qualifyCountDiv" class="hidden">
-                    <label class="block text-xs font-semibold text-slate-400 mb-1">Teams Advancing to Knockout</label>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1" id="qualifyCountLabel">Knockout Bracket Size</label>
                     <select id="compQualifyCount" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200">
-                        <option value="4">Top 4 (Semifinals)</option>
-                        <option value="8">Top 8 (Quarterfinals)</option>
-                        <option value="16">Top 16 (Round of 16)</option>
+                        <option value="4">4 Teams (Semifinals → Final)</option>
+                        <option value="8">8 Teams (Quarterfinals → Final)</option>
+                        <option value="16">16 Teams (Round of 16 → Final)</option>
                     </select>
                 </div>
                 <div id="pointSystemDiv" class="grid grid-cols-3 gap-3">
                     <div>
                         <label class="block text-xs font-semibold text-slate-400 mb-1">Win Pts</label>
-                        <input type="number" id="compWinPts" value="3" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200">
+                        <input type="number" id="compWinPts" value="3" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-400 mb-1">Draw Pts</label>
-                        <input type="number" id="compDrawPts" value="1" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200">
+                        <input type="number" id="compDrawPts" value="1" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-400 mb-1">Loss Pts</label>
-                        <input type="number" id="compLossPts" value="0" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200">
+                        <input type="number" id="compLossPts" value="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200">
                     </div>
                 </div>
                 <div class="flex justify-end gap-3 pt-4">
@@ -250,29 +246,27 @@
             <div class="flex justify-between items-center border-b border-slate-700 pb-3">
                 <div>
                     <h3 class="text-xl font-bold text-slate-100 flex items-center gap-2" id="bracketModalTitle">
-                        <i class="fa-solid fa-sitemap text-amber-400"></i> Knockout Bracket
+                        <i class="fa-solid fa-sitemap text-purple-400"></i> Knockout Bracket
                     </h3>
-                    <p class="text-xs text-slate-400 mt-0.5">Enter scores to automatically advance winners to the next round.</p>
+                    <p class="text-xs text-slate-400 mt-0.5">Enter scores to automatically advance winners all the way to the Final.</p>
                 </div>
                 <div class="flex items-center gap-2">
                     <button onclick="regenerateBracket()" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-xs font-semibold text-amber-300 rounded-lg border border-slate-600 transition">
-                        <i class="fa-solid fa-rotate mr-1"></i> Generate / Reset Bracket
+                        <i class="fa-solid fa-rotate mr-1"></i> Reset / Sync Teams
                     </button>
                     <button onclick="closeBracketModal()" class="text-slate-400 hover:text-slate-200 ml-2"><i class="fa-solid fa-xmark text-xl"></i></button>
                 </div>
             </div>
 
-            <div id="bracketContainer" class="flex-grow overflow-x-auto py-4 flex gap-8 items-center min-h-[340px]">
-                <!-- Dynamically populated rounds -->
-            </div>
+            <div id="bracketContainer" class="flex-grow overflow-x-auto py-4 flex gap-8 items-center min-h-[340px]"></div>
         </div>
     </div>
 
-    <!-- MODAL: Team Form -->
+    <!-- MODAL: Team Form (Multi-Competition Checkboxes) -->
     <div id="teamModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
         <div class="bg-slate-800 rounded-2xl border border-slate-700 w-full max-w-md p-6 space-y-4">
             <div class="flex justify-between items-center border-b border-slate-700 pb-3">
-                <h3 class="text-lg font-bold text-slate-100">Add Team</h3>
+                <h3 class="text-lg font-bold text-slate-100" id="teamModalTitle">Add Team</h3>
                 <button onclick="closeTeamModal()" class="text-slate-400 hover:text-slate-200"><i class="fa-solid fa-xmark text-xl"></i></button>
             </div>
             <form id="teamForm" onsubmit="saveTeam(event)" class="space-y-4">
@@ -282,9 +276,8 @@
                     <input type="text" id="teamName" required placeholder="Arsenal FC" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-400 mb-1">Competition</label>
-                    <select id="teamCompId" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200">
-                    </select>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1.5">Competitions (select all that apply)</label>
+                    <div id="teamCompsCheckboxes" class="space-y-2 max-h-40 overflow-y-auto bg-slate-900 p-3 rounded-lg border border-slate-700"></div>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-400 mb-1">Logo URL</label>
@@ -314,8 +307,7 @@
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-semibold text-slate-400 mb-1">Team</label>
-                        <select id="playerTeamId" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200">
-                        </select>
+                        <select id="playerTeamId" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200"></select>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-400 mb-1">Squad Number</label>
@@ -374,30 +366,36 @@
         </div>
     </div>
 
-    <!-- Application Engine Logic -->
     <script>
         let state = {
             activeSeason: "2026/27",
             seasons: ["2026/27", "2025/26"],
             competitions: [
                 { id: "c1", name: "Premier League", format: "league", season: "2026/27", winPts: 3, drawPts: 1, lossPts: 0 },
-                { id: "c2", name: "UEFA Champions League", format: "hybrid", qualifyCount: 4, season: "2026/27", winPts: 3, drawPts: 1, lossPts: 0 }
+                { id: "c2", name: "UEFA Champions League", format: "hybrid", qualifyCount: 4, season: "2026/27", winPts: 3, drawPts: 1, lossPts: 0 },
+                { id: "c3", name: "FA Cup", format: "knockout", qualifyCount: 4, season: "2026/27", winPts: 3, drawPts: 1, lossPts: 0 }
             ],
             teams: [
-                { id: "t1", name: "Arsenal FC", compId: "c2", season: "2026/27", logo: "https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg" },
-                { id: "t2", name: "Manchester City", compId: "c2", season: "2026/27", logo: "https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg" },
-                { id: "t3", name: "Real Madrid", compId: "c2", season: "2026/27", logo: "https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg" },
-                { id: "t4", name: "Bayern Munich", compId: "c2", season: "2026/27", logo: "https://upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282017%29.svg" }
+                { id: "t1", name: "Arsenal FC", compIds: ["c1", "c2", "c3"], season: "2026/27", logo: "https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg" },
+                { id: "t2", name: "Manchester City", compIds: ["c1", "c2", "c3"], season: "2026/27", logo: "https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg" },
+                { id: "t3", name: "Real Madrid", compIds: ["c2"], season: "2026/27", logo: "https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg" },
+                { id: "t4", name: "Bayern Munich", compIds: ["c2"], season: "2026/27", logo: "https://upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282017%29.svg" }
             ],
             players: [
-                { id: "p1", name: "Bukayo Saka", teamId: "t1", position: "RW", number: 7, photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Bukayo_Saka.jpg/440px-Bukayo_Saka.jpg" }
+                { id: "p1", name: "Bukayo Saka", teamId: "t1", position: "RW", number: 7, photo: "" }
             ],
             matches: [],
             tactics: {},
-            brackets: {} // compId -> rounds array
+            brackets: {}
         };
 
         let activeBracketCompId = null;
+
+        function getTeamCompIds(team) {
+            if (Array.isArray(team.compIds)) return team.compIds;
+            if (team.compId) return [team.compId];
+            return [];
+        }
 
         window.addEventListener('DOMContentLoaded', () => {
             loadLocalStorage();
@@ -405,7 +403,6 @@
             renderCompetitions();
             renderTeams();
             renderPlayers();
-            renderMatches();
             loadTeamPitch(state.teams[0]?.id || "");
         });
 
@@ -416,9 +413,11 @@
         function loadLocalStorage() {
             const data = localStorage.getItem('pitchmaster_data');
             if (data) {
-                try { 
-                    state = JSON.parse(data);
+                try {
+                    const parsed = JSON.parse(data);
+                    state = { ...state, ...parsed };
                     if (!state.brackets) state.brackets = {};
+                    state.teams = (state.teams || []).map(t => ({ ...t, compIds: getTeamCompIds(t) }));
                 } catch(e) {}
             }
         }
@@ -438,7 +437,7 @@
         // Season Management Engine
         function renderSeasonsDropdown() {
             const select = document.getElementById('seasonSelect');
-            select.innerHTML = state.seasons.map(s => 
+            select.innerHTML = state.seasons.map(s =>
                 `<option value="${s}" ${s === state.activeSeason ? 'selected' : ''}>${s}</option>`
             ).join('');
         }
@@ -449,7 +448,6 @@
             renderCompetitions();
             renderTeams();
             renderPlayers();
-            renderMatches();
         }
 
         function openSeasonManager() {
@@ -522,17 +520,20 @@
             }
         }
 
-        // Competitions & Tournament Engine
+        // Competitions & Knockout Bracket Engine
         function toggleKnockoutOptions() {
             const format = document.getElementById('compFormat').value;
-            document.getElementById('qualifyCountDiv').classList.toggle('hidden', format !== 'hybrid' && format !== 'knockout');
+            const showBracket = format === 'knockout' || format === 'hybrid';
+            document.getElementById('qualifyCountDiv').classList.toggle('hidden', !showBracket);
             document.getElementById('pointSystemDiv').classList.toggle('hidden', format === 'knockout');
+            document.getElementById('qualifyCountLabel').textContent =
+                format === 'knockout' ? 'Bracket Size (Teams)' : 'Teams Advancing to Knockout';
         }
 
         function renderCompetitions() {
             const grid = document.getElementById('competitionsGrid');
             const comps = state.competitions.filter(c => c.season === state.activeSeason);
-            
+
             if (comps.length === 0) {
                 grid.innerHTML = `<div class="col-span-full text-center py-8 text-slate-500">No competitions found for ${state.activeSeason}.</div>`;
                 return;
@@ -540,10 +541,11 @@
 
             grid.innerHTML = comps.map(c => {
                 const format = c.format || 'league';
-                const formatBadge = format === 'hybrid' 
+                const teamCount = state.teams.filter(t => t.season === state.activeSeason && getTeamCompIds(t).includes(c.id)).length;
+                const badge = format === 'knockout'
+                    ? `<span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">Pure Knockout Bracket</span>`
+                    : format === 'hybrid'
                     ? `<span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">League + Knockout</span>`
-                    : format === 'knockout'
-                    ? `<span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">Knockout Cup</span>`
                     : `<span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">League Only</span>`;
 
                 return `
@@ -555,18 +557,20 @@
                                 <i class="fa-solid fa-trash-can"></i> Delete
                             </button>
                         </div>
-                        <div class="mb-3">${formatBadge}</div>
+                        <div class="mb-3 flex items-center gap-2">
+                            ${badge}
+                            <span class="text-xs text-slate-400">${teamCount} team${teamCount === 1 ? '' : 's'}</span>
+                        </div>
                         ${format !== 'knockout' ? `
                         <div class="text-xs text-slate-400 space-y-1">
                             <p>Win: <span class="text-emerald-400 font-bold">${c.winPts} pts</span> | Draw: <span class="text-amber-400 font-bold">${c.drawPts} pts</span> | Loss: <span class="text-red-400 font-bold">${c.lossPts} pts</span></p>
-                        </div>` : ''}
-                        ${format === 'hybrid' || format === 'knockout' ? `
-                        <p class="text-xs text-slate-400 mt-1">Knockout Size: <span class="text-slate-200 font-bold">${c.qualifyCount || 4} teams</span></p>
-                        ` : ''}
+                        </div>` : `
+                        <p class="text-xs text-slate-400">Bracket size: <span class="text-slate-200 font-bold">${c.qualifyCount || 4} teams</span> (single elimination to Final)</p>
+                        `}
                     </div>
-                    ${(format === 'hybrid' || format === 'knockout') ? `
-                    <button onclick="openBracketModal('${c.id}')" class="w-full py-2 bg-amber-600/20 hover:bg-amber-600/30 border border-amber-500/40 text-amber-300 font-bold text-xs rounded-lg transition flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-sitemap"></i> View Knockout Bracket
+                    ${(format === 'knockout' || format === 'hybrid') ? `
+                    <button onclick="openBracketModal('${c.id}')" class="w-full py-2 ${format === 'knockout' ? 'bg-purple-600/25 hover:bg-purple-600/40 border-purple-500/40 text-purple-200' : 'bg-amber-600/20 hover:bg-amber-600/30 border-amber-500/40 text-amber-300'} border font-bold text-xs rounded-lg transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-sitemap"></i> Open Knockout Bracket
                     </button>` : ''}
                 </div>`;
             }).join('');
@@ -593,38 +597,44 @@
                 name: document.getElementById('compName').value.trim(),
                 format,
                 qualifyCount: parseInt(document.getElementById('compQualifyCount').value) || 4,
-                winPts: parseInt(document.getElementById('compWinPts').value),
-                drawPts: parseInt(document.getElementById('compDrawPts').value),
-                lossPts: parseInt(document.getElementById('compLossPts').value),
+                winPts: parseInt(document.getElementById('compWinPts').value) || 3,
+                drawPts: parseInt(document.getElementById('compDrawPts').value) || 1,
+                lossPts: parseInt(document.getElementById('compLossPts').value) || 0,
                 season: state.activeSeason
             };
             const idx = state.competitions.findIndex(c => c.id === id);
             if (idx > -1) state.competitions[idx] = comp;
             else state.competitions.push(comp);
+
+            if (format === 'knockout' || format === 'hybrid') {
+                generateBracketForComp(id);
+            }
             saveLocalStorage();
             closeCompModal();
             renderCompetitions();
+            renderTeams();
         }
 
         function deleteCompetition(id) {
             if (confirm("Delete this competition?")) {
                 state.competitions = state.competitions.filter(c => c.id !== id);
+                state.teams = state.teams.map(t => ({
+                    ...t,
+                    compIds: getTeamCompIds(t).filter(cid => cid !== id)
+                }));
                 delete state.brackets[id];
                 saveLocalStorage();
                 renderCompetitions();
+                renderTeams();
             }
         }
 
-        // Knockout Bracket Generator & Logic
         function openBracketModal(compId) {
             activeBracketCompId = compId;
             const comp = state.competitions.find(c => c.id === compId);
             if (!comp) return;
-
-            document.getElementById('bracketModalTitle').innerHTML = `<i class="fa-solid fa-sitemap text-amber-400"></i> ${comp.name} — Knockout Bracket`;
-            if (!state.brackets[compId]) {
-                generateBracketForComp(compId);
-            }
+            document.getElementById('bracketModalTitle').innerHTML = `<i class="fa-solid fa-sitemap text-purple-400"></i> ${comp.name} — Knockout Bracket`;
+            if (!state.brackets[compId]) generateBracketForComp(compId);
             renderBracket();
             document.getElementById('bracketModal').classList.remove('hidden');
         }
@@ -636,7 +646,7 @@
 
         function regenerateBracket() {
             if (!activeBracketCompId) return;
-            if (confirm("Generate a fresh bracket from current teams? Existing knockout scores will be reset.")) {
+            if (confirm("Sync bracket with the teams currently entered in this competition? Existing scores will reset.")) {
                 generateBracketForComp(activeBracketCompId);
                 renderBracket();
             }
@@ -645,32 +655,23 @@
         function generateBracketForComp(compId) {
             const comp = state.competitions.find(c => c.id === compId);
             const size = comp.qualifyCount || 4;
-            const compTeams = state.teams.filter(t => t.compId === compId && t.season === state.activeSeason);
+            const compTeams = state.teams.filter(t => t.season === state.activeSeason && getTeamCompIds(t).includes(compId));
 
-            // Create seeded list (pad with TBD if fewer teams exist)
             const seeds = [];
             for (let i = 0; i < size; i++) {
                 seeds.push(compTeams[i] ? compTeams[i].name : `Seed #${i + 1} (TBD)`);
             }
 
-            // Build rounds
             const rounds = [];
             let numMatches = size / 2;
             const roundNames = { 8: 'Round of 16', 4: 'Quarterfinals', 2: 'Semifinals', 1: 'Final' };
 
-            // First round pairings (1 vs N, 2 vs N-1, etc.)
             const firstRound = [];
             for (let i = 0; i < numMatches; i++) {
-                firstRound.push({
-                    home: seeds[i],
-                    away: seeds[size - 1 - i],
-                    homeScore: '',
-                    awayScore: ''
-                });
+                firstRound.push({ home: seeds[i], away: seeds[size - 1 - i], homeScore: '', awayScore: '' });
             }
             rounds.push({ name: roundNames[numMatches] || `Round of ${numMatches * 2}`, matches: firstRound });
 
-            // Subsequent empty rounds
             while (numMatches > 1) {
                 numMatches = numMatches / 2;
                 const matches = [];
@@ -691,7 +692,6 @@
             if (side === 'home') match.homeScore = value;
             else match.awayScore = value;
 
-            // Auto-advance winner if both scores entered
             if (match.homeScore !== '' && match.awayScore !== '' && roundIdx + 1 < rounds.length) {
                 const h = parseInt(match.homeScore);
                 const a = parseInt(match.awayScore);
@@ -702,7 +702,6 @@
                     else nextMatch.away = winner;
                 }
             }
-
             saveLocalStorage();
             renderBracket();
         }
@@ -714,10 +713,9 @@
                 container.innerHTML = `<p class="text-slate-400">No bracket generated yet.</p>`;
                 return;
             }
-
             container.innerHTML = rounds.map((round, rIdx) => `
-                <div class="flex flex-col gap-6 min-w-[240px]">
-                    <h4 class="text-center text-xs font-bold uppercase tracking-wider text-amber-400 border-b border-slate-700 pb-2">${round.name}</h4>
+                <div class="flex flex-col gap-6 min-w-[230px]">
+                    <h4 class="text-center text-xs font-bold uppercase tracking-wider text-purple-300 border-b border-slate-700 pb-2">${round.name}</h4>
                     <div class="flex flex-col justify-around gap-6 flex-grow">
                         ${round.matches.map((m, mIdx) => {
                             const hScore = m.homeScore !== '' ? parseInt(m.homeScore) : null;
@@ -742,11 +740,11 @@
             `).join('');
         }
 
-        // Teams & Pitch Engine
+        // Teams (Multi-Competition) & Pitch Engine
         function renderTeams() {
             const grid = document.getElementById('teamsGrid');
             const teams = state.teams.filter(t => t.season === state.activeSeason);
-            
+
             const select = document.getElementById('tacticsTeamSelect');
             select.innerHTML = teams.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
 
@@ -755,27 +753,54 @@
                 return;
             }
 
-            grid.innerHTML = teams.map(t => `
-                <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 flex items-center justify-between">
-                    <div class="flex items-center gap-3">
-                        <img src="${t.logo || 'https://via.placeholder.com/40'}" class="w-10 h-10 object-contain">
-                        <span class="font-bold text-slate-200 text-sm">${t.name}</span>
+            grid.innerHTML = teams.map(t => {
+                const cIds = getTeamCompIds(t);
+                const badges = cIds
+                    .map(cid => state.competitions.find(c => c.id === cid))
+                    .filter(Boolean)
+                    .map(c => `<span class="text-[10px] px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-emerald-300">${c.name}</span>`)
+                    .join('');
+                return `
+                <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 flex flex-col gap-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <img src="${t.logo || 'https://via.placeholder.com/40'}" class="w-10 h-10 object-contain">
+                            <span class="font-bold text-slate-200 text-sm">${t.name}</span>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <button onclick="openTeamModal('${t.id}')" class="px-2 py-1 bg-slate-700 hover:bg-slate-600 text-slate-200 rounded text-xs font-semibold transition">Edit</button>
+                            <button onclick="deleteTeam('${t.id}')" class="px-2 py-1 bg-red-600/20 border border-red-500/40 text-red-400 hover:bg-red-600 hover:text-white rounded text-xs font-bold transition">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
                     </div>
-                    <button onclick="deleteTeam('${t.id}')" class="px-2.5 py-1.5 bg-red-600/20 border border-red-500/40 text-red-400 hover:bg-red-600 hover:text-white rounded-lg text-xs font-bold transition flex items-center gap-1">
-                        <i class="fa-solid fa-trash-can"></i> Delete
-                    </button>
-                </div>
-            `).join('');
+                    <div class="flex flex-wrap gap-1.5">
+                        ${badges || '<span class="text-[10px] text-slate-500">No competitions assigned</span>'}
+                    </div>
+                </div>`;
+            }).join('');
         }
 
-        function openTeamModal() {
-            const compSelect = document.getElementById('teamCompId');
-            compSelect.innerHTML = state.competitions
-                .filter(c => c.season === state.activeSeason)
-                .map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+        function openTeamModal(editId = '') {
+            const existingTeam = editId ? state.teams.find(t => t.id === editId) : null;
+            const selectedIds = existingTeam ? getTeamCompIds(existingTeam) : [];
+            const comps = state.competitions.filter(c => c.season === state.activeSeason);
 
-            document.getElementById('teamForm').reset();
-            document.getElementById('teamEditId').value = '';
+            document.getElementById('teamModalTitle').textContent = existingTeam ? 'Edit Team' : 'Add Team';
+            document.getElementById('teamEditId').value = existingTeam ? existingTeam.id : '';
+            document.getElementById('teamName').value = existingTeam ? existingTeam.name : '';
+            document.getElementById('teamLogo').value = existingTeam ? (existingTeam.logo || '') : '';
+
+            const boxContainer = document.getElementById('teamCompsCheckboxes');
+            boxContainer.innerHTML = comps.length === 0
+                ? `<p class="text-xs text-slate-500">Add a competition first.</p>`
+                : comps.map(c => `
+                    <label class="flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
+                        <input type="checkbox" name="teamComp" value="${c.id}" ${selectedIds.includes(c.id) ? 'checked' : ''} class="accent-emerald-500 rounded">
+                        <span>${c.name}</span>
+                    </label>
+                `).join('');
+
             document.getElementById('teamModal').classList.remove('hidden');
         }
 
@@ -786,10 +811,11 @@
         function saveTeam(e) {
             e.preventDefault();
             const id = document.getElementById('teamEditId').value || 't_' + Date.now();
+            const checkedComps = Array.from(document.querySelectorAll('input[name="teamComp"]:checked')).map(el => el.value);
             const team = {
                 id,
                 name: document.getElementById('teamName').value.trim(),
-                compId: document.getElementById('teamCompId').value,
+                compIds: checkedComps,
                 logo: document.getElementById('teamLogo').value.trim(),
                 season: state.activeSeason
             };
@@ -799,6 +825,7 @@
             saveLocalStorage();
             closeTeamModal();
             renderTeams();
+            renderCompetitions();
         }
 
         function deleteTeam(id) {
@@ -806,12 +833,13 @@
                 state.teams = state.teams.filter(t => t.id !== id);
                 saveLocalStorage();
                 renderTeams();
+                renderCompetitions();
             }
         }
 
         function loadTeamPitch(teamId) {
             if (!teamId) return;
-            let setup = state.tactics[teamId] || getDefaultFormation('4-3-3');
+            const setup = state.tactics[teamId] || getDefaultFormation('4-3-3');
             renderTacticalNodes(setup);
             renderPositionCustomizer(setup);
         }
@@ -832,10 +860,40 @@
             ];
         }
 
+        function applyFormationPreset(preset) {
+            const teamId = document.getElementById('tacticsTeamSelect').value;
+            if (!teamId) return;
+            const setup = getDefaultFormation(preset);
+            state.tactics[teamId] = setup;
+            renderTacticalNodes(setup);
+            renderPositionCustomizer(setup);
+        }
+
+        function saveCustomTactics() {
+            const teamId = document.getElementById('tacticsTeamSelect').value;
+            if (!teamId) return;
+            const nodes = [];
+            for (let i = 1; i <= 11; i++) {
+                const el = document.getElementById(`node-${i}`);
+                const labelEl = document.getElementById(`node-label-${i}`);
+                if (el && labelEl) {
+                    nodes.push({
+                        id: i,
+                        pos: labelEl.textContent,
+                        x: parseFloat(el.style.left),
+                        y: parseFloat(el.style.top)
+                    });
+                }
+            }
+            state.tactics[teamId] = nodes;
+            saveLocalStorage();
+            alert("Tactical pitch setup saved.");
+        }
+
         function renderTacticalNodes(nodes) {
             const container = document.getElementById('pitchNodesContainer');
             container.innerHTML = nodes.map(n => `
-                <div id="node-${n.id}" 
+                <div id="node-${n.id}"
                      class="draggable-node absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center cursor-grab active:cursor-grabbing"
                      style="left: ${n.x}%; top: ${n.y}%;"
                      onmousedown="startDrag(event, ${n.id})"
@@ -868,19 +926,14 @@
         function startDrag(e, nodeId) {
             draggingNodeId = nodeId;
             const pitch = document.getElementById('tacticalPitch');
-            
+
             const moveHandler = (event) => {
                 if (!draggingNodeId) return;
                 const rect = pitch.getBoundingClientRect();
                 const clientX = event.touches ? event.touches[0].clientX : event.clientX;
                 const clientY = event.touches ? event.touches[0].clientY : event.clientY;
-
-                let x = ((clientX - rect.left) / rect.width) * 100;
-                let y = ((clientY - rect.top) / rect.height) * 100;
-
-                x = Math.max(5, Math.min(95, x));
-                y = Math.max(5, Math.min(95, y));
-
+                let x = Math.max(5, Math.min(95, ((clientX - rect.left) / rect.width) * 100));
+                let y = Math.max(5, Math.min(95, ((clientY - rect.top) / rect.height) * 100));
                 const nodeEl = document.getElementById(`node-${draggingNodeId}`);
                 if (nodeEl) {
                     nodeEl.style.left = `${x}%`;
@@ -961,11 +1014,9 @@
                 position: document.getElementById('playerPosition').value.trim(),
                 photo: document.getElementById('playerPhoto').value.trim()
             };
-
             const idx = state.players.findIndex(p => p.id === id);
             if (idx > -1) state.players[idx] = player;
             else state.players.push(player);
-
             saveLocalStorage();
             closePlayerModal();
             renderPlayers();
@@ -982,17 +1033,14 @@
         function openPlayerProfile(id) {
             const player = state.players.find(p => p.id === id);
             if (!player) return;
-
             const team = state.teams.find(t => t.id === player.teamId);
             document.getElementById('profilePhoto').src = player.photo || 'https://via.placeholder.com/50';
             document.getElementById('profileName').textContent = player.name;
             document.getElementById('profileTeamPos').textContent = `${team ? team.name : 'Unassigned'} • #${player.number} ${player.position}`;
-            
             document.getElementById('profileDeleteBtn').onclick = () => {
                 deletePlayer(player.id);
                 closePlayerProfileModal();
             };
-
             document.getElementById('playerProfileModal').classList.remove('hidden');
         }
 
