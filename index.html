@@ -216,6 +216,9 @@
                         <option value="4">4 Teams (Semifinals → Final)</option>
                         <option value="8">8 Teams (Quarterfinals → Final)</option>
                         <option value="16">16 Teams (Round of 16 → Final)</option>
+                        <option value="32">32 Teams (Round of 32 → Final)</option>
+                        <option value="64">64 Teams (Round of 64 → Final)</option>
+                        <option value="128">128 Teams (Round of 128 → Final)</option>
                     </select>
                 </div>
                 <div id="pointSystemDiv" class="grid grid-cols-3 gap-3">
@@ -242,7 +245,7 @@
 
     <!-- MODAL: Tournament Knockout Bracket Viewer -->
     <div id="bracketModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
-        <div class="bg-slate-800 rounded-2xl border border-slate-700 w-full max-w-5xl max-h-[90vh] flex flex-col p-6 space-y-4 shadow-2xl">
+        <div class="bg-slate-800 rounded-2xl border border-slate-700 w-full max-w-6xl max-h-[90vh] flex flex-col p-6 space-y-4 shadow-2xl">
             <div class="flex justify-between items-center border-b border-slate-700 pb-3">
                 <div>
                     <h3 class="text-xl font-bold text-slate-100 flex items-center gap-2" id="bracketModalTitle">
@@ -258,7 +261,7 @@
                 </div>
             </div>
 
-            <div id="bracketContainer" class="flex-grow overflow-x-auto py-4 flex gap-8 items-center min-h-[340px]"></div>
+            <div id="bracketContainer" class="flex-grow overflow-x-auto overflow-y-auto py-4 flex gap-8 items-start min-h-[340px]"></div>
         </div>
     </div>
 
@@ -664,7 +667,15 @@
 
             const rounds = [];
             let numMatches = size / 2;
-            const roundNames = { 8: 'Round of 16', 4: 'Quarterfinals', 2: 'Semifinals', 1: 'Final' };
+            const roundNames = {
+                64: 'Round of 128',
+                32: 'Round of 64',
+                16: 'Round of 32',
+                8: 'Round of 16',
+                4: 'Quarterfinals',
+                2: 'Semifinals',
+                1: 'Final'
+            };
 
             const firstRound = [];
             for (let i = 0; i < numMatches; i++) {
