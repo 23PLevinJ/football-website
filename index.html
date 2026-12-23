@@ -165,10 +165,11 @@
         <section id="sec-matches" class="tab-content hidden space-y-6">
             <div class="flex justify-between items-center">
                 <h2 class="text-xl font-bold text-slate-100"><i class="fa-solid fa-stopwatch text-purple-400 mr-2"></i> Match Logs</h2>
+                <button onclick="openMatchModal()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 font-semibold text-sm rounded-lg shadow transition flex items-center gap-2">
+                    <i class="fa-solid fa-plus"></i> Record Match
+                </button>
             </div>
-            <div id="matchesList" class="space-y-4">
-                <div class="text-center py-8 text-slate-500">Match logs will appear here.</div>
-            </div>
+            <div id="matchesList" class="space-y-4"></div>
         </section>
     </main>
 
@@ -369,6 +370,50 @@
         </div>
     </div>
 
+    <!-- MODAL: Record Match -->
+    <div id="matchModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-slate-800 rounded-2xl border border-slate-700 w-full max-w-md p-6 space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-700 pb-3">
+                <h3 class="text-lg font-bold text-slate-100">Record Match</h3>
+                <button onclick="closeMatchModal()" class="text-slate-400 hover:text-slate-200"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <form onsubmit="saveMatch(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">Competition</label>
+                    <select id="matchCompId" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200"></select>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Home Team</label>
+                        <select id="matchHomeId" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Away Team</label>
+                        <select id="matchAwayId" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200"></select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Home Goals</label>
+                        <input type="number" id="matchHomeScore" min="0" value="0" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Away Goals</label>
+                        <input type="number" id="matchAwayScore" min="0" value="0" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">Date</label>
+                    <input type="date" id="matchDate" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200">
+                </div>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeMatchModal()" class="px-4 py-2 bg-slate-700 text-slate-300 font-semibold text-sm rounded-lg">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm rounded-lg">Save Match</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script>
         let state = {
             activeSeason: "2026/27",
@@ -406,6 +451,7 @@
             renderCompetitions();
             renderTeams();
             renderPlayers();
+            renderMatches();
             loadTeamPitch(state.teams[0]?.id || "");
         });
 
@@ -420,6 +466,7 @@
                     const parsed = JSON.parse(data);
                     state = { ...state, ...parsed };
                     if (!state.brackets) state.brackets = {};
+                    if (!Array.isArray(state.matches)) state.matches = [];
                     state.teams = (state.teams || []).map(t => ({ ...t, compIds: getTeamCompIds(t) }));
                 } catch(e) {}
             }
@@ -451,6 +498,7 @@
             renderCompetitions();
             renderTeams();
             renderPlayers();
+            renderMatches();
         }
 
         function openSeasonManager() {
@@ -490,6 +538,7 @@
                 renderSeasonsList();
                 renderCompetitions();
                 renderTeams();
+                renderMatches();
             }
         }
 
@@ -520,6 +569,7 @@
                 renderSeasonsList();
                 renderCompetitions();
                 renderTeams();
+                renderMatches();
             }
         }
 
@@ -1057,6 +1107,75 @@
 
         function closePlayerProfileModal() {
             document.getElementById('playerProfileModal').classList.add('hidden');
+        }
+
+        // Match Logs Engine
+        function openMatchModal() {
+            const comps = state.competitions.filter(c => c.season === state.activeSeason);
+            const teams = state.teams.filter(t => t.season === state.activeSeason);
+            document.getElementById('matchCompId').innerHTML = comps.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+            const teamOpts = teams.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
+            document.getElementById('matchHomeId').innerHTML = teamOpts;
+            document.getElementById('matchAwayId').innerHTML = teamOpts;
+            if (teams.length > 1) document.getElementById('matchAwayId').selectedIndex = 1;
+            document.getElementById('matchDate').value = new Date().toISOString().split('T')[0];
+            document.getElementById('matchModal').classList.remove('hidden');
+        }
+
+        function closeMatchModal() {
+            document.getElementById('matchModal').classList.add('hidden');
+        }
+
+        function saveMatch(e) {
+            e.preventDefault();
+            const homeId = document.getElementById('matchHomeId').value;
+            const awayId = document.getElementById('matchAwayId').value;
+            if (homeId === awayId) return alert("Home and Away teams must be different.");
+            state.matches.push({
+                id: 'm_' + Date.now(),
+                season: state.activeSeason,
+                compId: document.getElementById('matchCompId').value,
+                homeId,
+                awayId,
+                homeScore: parseInt(document.getElementById('matchHomeScore').value) || 0,
+                awayScore: parseInt(document.getElementById('matchAwayScore').value) || 0,
+                date: document.getElementById('matchDate').value
+            });
+            saveLocalStorage();
+            closeMatchModal();
+            renderMatches();
+        }
+
+        function renderMatches() {
+            const list = document.getElementById('matchesList');
+            const matches = state.matches.filter(m => m.season === state.activeSeason);
+            if (matches.length === 0) {
+                list.innerHTML = `<div class="text-center py-8 text-slate-500">No matches recorded for ${state.activeSeason} yet. Click "Record Match" above.</div>`;
+                return;
+            }
+            list.innerHTML = matches.map(m => {
+                const comp = state.competitions.find(c => c.id === m.compId);
+                const home = state.teams.find(t => t.id === m.homeId);
+                const away = state.teams.find(t => t.id === m.awayId);
+                return `
+                <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 flex items-center justify-between gap-4">
+                    <div>
+                        <p class="text-xs text-slate-400">${comp ? comp.name : 'Unknown'} • ${m.date || 'No date'}</p>
+                        <p class="font-bold text-slate-100 mt-0.5">${home ? home.name : 'TBD'} <span class="text-emerald-400 mx-2">${m.homeScore} - ${m.awayScore}</span> ${away ? away.name : 'TBD'}</p>
+                    </div>
+                    <button onclick="deleteMatch('${m.id}')" class="px-2.5 py-1.5 bg-red-600/20 border border-red-500/40 text-red-400 hover:bg-red-600 hover:text-white rounded-lg text-xs font-bold transition">
+                        <i class="fa-solid fa-trash-can"></i> Delete
+                    </button>
+                </div>`;
+            }).join('');
+        }
+
+        function deleteMatch(id) {
+            if (confirm("Delete this match?")) {
+                state.matches = state.matches.filter(m => m.id !== id);
+                saveLocalStorage();
+                renderMatches();
+            }
         }
 
         // Data Backup
